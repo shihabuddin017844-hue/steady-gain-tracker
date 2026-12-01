@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" type="image/svg+xml" href="./favicon.svg"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Steady Gain Tracker</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;700&family=Figtree:wght@400;500;600;700&display=swap">
@@ -272,6 +272,15 @@ body { background: radial-gradient(900px 420px at 95% -5%, var(--accent-soft), t
 .hero::before { content: ""; position: absolute; right: -70px; top: -80px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.24), transparent 65%); }
 .hero::after { content: ""; position: absolute; left: -50px; bottom: -90px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(255,194,75,.22), transparent 65%); }
 .hero > * { position: relative; z-index: 1; }
+.hero-pet-scene { --cat-run: clamp(12px, 7vw, 28px); position: absolute !important; z-index: 2 !important; top: 6px; right: 8px; width: clamp(48px, 22vw, 82px); height: 32px; pointer-events: none; }
+.hero-cat { position: absolute; left: 0; bottom: -1px; font-size: 22px; line-height: 1; transform-origin: center; }
+.hero-cat > span { display: inline-block; }
+.hero-butterfly { position: absolute; top: 0; left: clamp(30px, 14vw, 52px); font-size: 13px; line-height: 1; }
+@media (max-width: 380px) {
+  .hero-pet-scene { --cat-run: 14px; width: 48px; }
+  .hero-cat { font-size: 19px; }
+  .hero-butterfly { left: 30px; font-size: 12px; }
+}
 .hsub { font-size: 13px; opacity: .8; } .hgreet h2 { font-size: 30px; color: #fff; letter-spacing: -0.02em; margin-top: 2px; }
 .hbody { display: grid; grid-template-columns: 132px 1fr; gap: 18px; align-items: center; margin-top: 14px; }
 .ringwrap { position: relative; width: 132px; height: 132px; } .ring { width: 100%; height: 100%; display: block; }
@@ -319,6 +328,9 @@ body { background: radial-gradient(900px 420px at 95% -5%, var(--accent-soft), t
   .hero.done .rc b { animation: pulse 1s ease 3; }
   .bottle .bub { animation: bub 3.2s ease-in infinite; } .bottle .b2 { animation-duration: 4.1s; animation-delay: .8s; } .bottle .b3 { animation-duration: 3.6s; animation-delay: 1.6s; }
   .coach-mark { animation: coach-glow 3.2s ease-in-out infinite; }
+  .hero-cat { animation: hero-cat-walk 4.8s ease-in-out infinite; }
+  .hero-cat > span { animation: hero-cat-step .28s ease-in-out infinite alternate; }
+  .hero-butterfly { animation: hero-butterfly-flit 1.8s ease-in-out infinite; }
 }
 @media (prefers-reduced-motion: reduce) { .rf { transition: none !important; } .coach-focus { animation: none !important; } }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
@@ -326,6 +338,9 @@ body { background: radial-gradient(900px 420px at 95% -5%, var(--accent-soft), t
 @keyframes hop { 0% { transform: translateY(0); } 40% { transform: translateY(-5px); } 100% { transform: translateY(0); } }
 @keyframes pop { 0% { transform: scale(.85); } 60% { transform: scale(1.08); } 100% { transform: scale(1); } }
 @keyframes drift { from { transform: translate(0,0); } to { transform: translate(-30px, 24px); } }
+@keyframes hero-cat-walk { 0%, 5% { transform: translateX(0) scaleX(1); } 45% { transform: translateX(var(--cat-run)) scaleX(1); } 50%, 55% { transform: translateX(var(--cat-run)) scaleX(-1); } 95%, 100% { transform: translateX(0) scaleX(-1); } }
+@keyframes hero-cat-step { to { transform: translateY(-2px) rotate(-8deg); } }
+@keyframes hero-butterfly-flit { 0%, 100% { transform: translate(0,0) rotate(0); } 25% { transform: translate(-14px,-6px) rotate(12deg); } 50% { transform: translate(-27px,3px) rotate(-10deg); } 75% { transform: translate(-8px,-7px) rotate(9deg); } }
 @keyframes pulse { 50% { transform: scale(1.18); } }
 @keyframes bub { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(-46px); opacity: 0; } }
 @keyframes coach-glow { 50% { box-shadow: 0 10px 24px -8px color-mix(in srgb, var(--accent) 55%, transparent); } }
@@ -720,7 +735,7 @@ body { background: radial-gradient(900px 420px at 95% -5%, var(--accent-soft), t
       return '<circle class="rt" r="' + r[0] + '" cx="60" cy="60"/><circle class="rf" r="' + r[0] + '" cx="60" cy="60" stroke="' + r[1] + '" stroke-dasharray="' + c.toFixed(1) + '" data-c="' + c.toFixed(1) + '" data-off="' + off + '" style="stroke-dashoffset:' + off + '"/>';
     }).join('');
     var li = function (col, lab, val) { return '<li><i style="background:' + col + '"></i><span>' + lab + '</span><b>' + val + '</b></li>'; };
-    return '<section class="hero' + (all >= 100 ? ' done' : '') + '"><div class="hgreet"><span class="hsub">' + fmt(d, true) + '</span><h2>' + greet + '</h2></div>' +
+    return '<section class="hero' + (all >= 100 ? ' done' : '') + '"><div class="hero-pet-scene" aria-hidden="true"><span class="hero-cat"><span>🐈</span></span><span class="hero-butterfly">🦋</span></div><div class="hgreet"><span class="hsub">' + fmt(d, true) + '</span><h2>' + greet + '</h2></div>' +
       '<div class="hbody"><div class="ringwrap"><svg class="ring" viewBox="0 0 120 120" role="img" aria-label="' + all + ' percent of daily goals"><g transform="rotate(-90 60 60)">' + rings + '</g></svg>' +
       '<div class="rc"><b>' + all + '%</b><span>of today</span></div></div>' +
       '<ul class="hl">' + li('#FFC24B', 'Protein', Math.round(p) + ' / ' + P_LO + ' g') + li('#AEB8FF', 'Exercise', exTxt) + li('#6CC0FF', 'Water', (Math.round((o.w || 0) / 10) / 100) + ' / ' + (WATER_GOAL / 1000) + ' L') + '</ul></div></section>';
